@@ -1,0 +1,13 @@
+# Railway — Morv API backend (Node 20 + PostgreSQL)
+
+[phases.setup]
+nixPkgs = ["nodejs_20", "npm-9_x"]
+
+[phases.install]
+cmds = ["npm ci --workspace=@morv/backend --include-workspace-root"]
+
+[phases.build]
+cmds = ["npm run build -w packages/backend"]
+
+[start]
+cmd = "npm run start -w packages/backend"

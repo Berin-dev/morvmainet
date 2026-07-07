@@ -1,0 +1,13 @@
+# Railway — Morv Dashboard (Next.js). Requires repo root as service root directory.
+
+[phases.setup]
+nixPkgs = ["nodejs_20", "npm-9_x"]
+
+[phases.install]
+cmds = ["npm ci --workspace=@morv/dashboard --include-workspace-root"]
+
+[phases.build]
+cmds = ["npm run build -w packages/dashboard"]
+
+[start]
+cmd = "npm run start -w packages/dashboard"

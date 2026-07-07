@@ -1,0 +1,12 @@
+# morv-api ONLY — dashboard service must use packages/dashboard/railway.toml
+[build]
+builder = "NIXPACKS"
+nixpacksConfigPath = "nixpacks.toml"
+watchPatterns = ["packages/backend/**"]
+
+[deploy]
+startCommand = "npm run start -w packages/backend"
+healthcheckPath = "/health"
+healthcheckTimeout = 180
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

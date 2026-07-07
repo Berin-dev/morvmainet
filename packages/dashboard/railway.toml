@@ -1,0 +1,11 @@
+[build]
+builder = "NIXPACKS"
+nixpacksConfigPath = "packages/dashboard/nixpacks.toml"
+watchPatterns = ["packages/dashboard/**"]
+
+[deploy]
+startCommand = "npm run start -w packages/dashboard"
+healthcheckPath = "/"
+healthcheckTimeout = 180
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

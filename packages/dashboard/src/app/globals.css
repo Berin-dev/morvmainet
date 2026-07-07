@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --morv-bg: #0a0a0a;
+  --morv-panel: #111111;
+  /* Warm gold-orange primary (logo) — not pure lime/green */
+  --morv-accent: #ffb020;
+  --morv-accent-dim: #cc8610;
+  --morv-orange: #ff6b2c;
+  --morv-lime: #d4ff00;
+  --morv-muted: #888888;
+  --morv-border: #2a2a2a;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--morv-bg);
+  color: #f0f0f0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08) 0px,
+    rgba(0, 0, 0, 0.08) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity: 0.4;
+}
+
+.belt-track:hover {
+  animation-play-state: paused;
+}
+
+@layer components {
+  .morv-btn {
+    @apply inline-flex items-center justify-center gap-2 border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-150;
+  }
+  .morv-btn-ghost {
+    @apply morv-btn border-[#333] bg-transparent text-[#aaa] hover:border-[var(--morv-accent)] hover:text-[var(--morv-accent)];
+  }
+  .morv-btn-fill {
+    @apply morv-btn border-[var(--morv-accent)] bg-[var(--morv-accent)] font-bold text-black hover:bg-[#ffc44d] hover:shadow-[0_0_24px_rgba(255,176,32,0.35)];
+  }
+  .morv-section-tag {
+    @apply mb-3 inline-flex border border-[#333] bg-[#0d0d0d] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--morv-accent)];
+  }
+  .morv-card {
+    @apply border border-[var(--morv-border)] bg-[var(--morv-panel)];
+  }
+  .morv-terminal-frame {
+    @apply relative border border-[#333] bg-[#0d0d0d];
+  }
+  .morv-terminal-frame::before,
+  .morv-terminal-frame::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--morv-accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .morv-terminal-frame::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+  .morv-terminal-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+  }
+  .morv-nav-link {
+    @apply font-mono text-[11px] uppercase tracking-[0.12em] text-[#888] transition hover:text-[var(--morv-accent)];
+  }
+  .morv-glow-text {
+    text-shadow: 0 0 20px rgba(255, 176, 32, 0.45);
+  }
+
+  @keyframes flow-dash {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+  @keyframes flow-dot-move-h {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      left: calc(100% - 4px);
+      opacity: 0;
+    }
+  }
+  @keyframes flow-dot-move-v {
+    0% {
+      top: 0;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      top: calc(100% - 4px);
+      opacity: 0;
+    }
+  }
+  @keyframes flow-pulse-ring {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+  }
+  @keyframes flow-live-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes flow-hub-glow {
+    0%,
+    100% {
+      opacity: 0.7;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes flow-connector-shimmer {
+    0% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: -100% 0;
+    }
+  }
+
+  .flow-path-animate {
+    animation: flow-dash 0.8s linear infinite;
+  }
+  .flow-connector-active {
+    background: linear-gradient(90deg, #333, var(--morv-accent), var(--morv-orange));
+    background-size: 200% 100%;
+    animation: flow-connector-shimmer 1.2s ease-in-out infinite;
+  }
+  .flow-dot-h {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--morv-accent);
+    box-shadow: 0 0 8px var(--morv-accent);
+    animation: flow-dot-move-h 1.4s ease-in-out infinite;
+  }
+  .flow-dot-v {
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--morv-accent);
+    box-shadow: 0 0 8px var(--morv-accent);
+    animation: flow-dot-move-v 1.4s ease-in-out infinite;
+  }
+  .flow-node-pulse {
+    animation: flow-pulse-ring 2s ease-out infinite;
+  }
+  .flow-live-dot {
+    animation: flow-live-blink 1.5s ease-in-out infinite;
+  }
+  .flow-hub-dot {
+    animation: flow-hub-glow 1.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .flow-dot-h,
+  .flow-dot-v,
+  .flow-node-pulse,
+  .flow-live-dot,
+  .flow-hub-dot,
+  .flow-path-animate,
+  .flow-connector-active,
+  .belt-track,
+  .scanline-overlay {
+    animation: none !important;
+  }
+}

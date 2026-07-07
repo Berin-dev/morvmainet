@@ -1,0 +1,32 @@
+{
+  "name": "morv-labs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Morv Labs — Universal AI Agent Infrastructure Platform",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "concurrently \"npm run dev -w packages/backend\" \"npm run dev -w packages/dashboard\"",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint packages/*/src/**/*.ts --max-warnings 0",
+    "clean": "rimraf packages/*/dist node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.0",
+    "rimraf": "^5.0.7",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": "20.x",
+    "npm": ">=9.0.0"
+  },
+  "dependencies": {
+    "@morv-labs/morv": "^0.1.0",
+    "morv": "^0.1.0",
+    "viem": "^2.9.0"
+  }
+}
